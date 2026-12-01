@@ -12,6 +12,71 @@ evidence, what (if anything) changed in the shipped calculation, and ideas
 queued for next time. Experiments that failed are recorded too, so they aren't
 re-run blindly.
 
+## 2026-12-01 — No change: weeks 11–12 final; Questionable discount keeps winning but is still too small for the overall bar
+
+**Standing (through week 12):** Custom MAE 5.49 vs ESPN 5.62 over 2,229
+player-games, closer 1,211–922, ahead or tied every week (tie in week 4). By
+position: QB 6.02 vs 6.08, RB 5.52 vs 5.68, WR 5.43 vs 5.59, TE 5.14 vs 5.21.
+Week 11: 4.93 vs 5.01, closer 93–71, won all four positions. Latest finished
+week (12): 5.42 vs 5.65, closer 127–85; won QB (5.86 vs 6.30), RB (6.34 vs
+6.55) and WR (5.05 vs 5.33), lost TE narrowly (4.61 vs 4.57). Week 13 is in
+progress (no actuals yet). `projectionModel.json`: not adopted (refit 6.962 vs
+defaults 6.960 walk-forward RMSE, 2,079 games, weeks 2–12); the defaults are
+still in use.
+
+**Experiments (walk-forward, weeks 2–12, 2,079 games; each week fit only on
+earlier weeks; shipped = defaults, 6.960 / 5.438).** Re-ran the two pending
+candidates now that there are ~390 more graded games, plus the queued
+per-position re-check.
+
+| Idea | RMSE | MAE | QB / RB / WR / TE MAE | Weeks better |
+|---|---|---|---|---|
+| Shipped (defaults) | 6.960 | 5.438 | 5.951 / 5.442 / 5.393 / 5.074 | — |
+| Hourly refit as it is (7 params) | 6.962 (+0.03%) | 5.451 | 5.963 / 5.467 / 5.402 / 5.080 | 5 of 11 |
+| Questionable discount, shrunk (10-game prior toward 1) | 6.942 (−0.25%) | 5.426 | 5.984 / 5.411 / 5.385 / 5.043 | 7 of 8 with Q games |
+| Same, 20-game prior | 6.945 (−0.21%) | 5.427 | 5.966 / 5.417 / 5.387 / 5.053 | 7 of 8 |
+| QB + Vegas implied team total, unshrunk | 6.977 (+0.24%) | 5.440 | 5.971 / — / — / — | 7 of 11 |
+| Same, light shrink | 6.962 (+0.03%) | 5.433 | 5.918 / — / — / — | 7 of 11 |
+| Same, heavy shrink | 6.955 (−0.06%) | 5.431 | 5.909 / — / — / — | 10 of 11 |
+| Per-position Sleeper share + prop weight, shrunk (100 / 300-game prior) | 6.954–6.957 (−0.04 to −0.08%) | 5.435 | QB 5.96–5.98 (worse), RB 5.41–5.42 | 7 of 11 |
+| One Sleeper share + prop weight for all, shrunk (300 / 1000) | 6.952–6.954 (−0.09 to −0.11%) | 5.431–5.434 | all within 0.02 | 7 of 11 |
+| Questionable discount + QB Vegas total together | 6.943 (−0.24%) | 5.420 | 5.948 / 5.411 / 5.385 / 5.043 | 8 of 11 |
+
+(— = unchanged from shipped; those ideas only touch QBs.)
+
+- **Questionable discount is the one real signal.** On the 34 Questionable
+  players who played (weeks 2–12), the shipped projection ran 4.7 pts too high
+  on average. The walk-forward discount cut their RMSE 7.84 → 6.82 and MAE
+  6.17 → 5.43, and helped in 7 of the 8 weeks it applied. The fitted
+  multiplier is now ~0.69 (raw 0.63; 0.71 with the 10-game prior). But it
+  touches ~1.6% of games, so overall RMSE moves only 0.25%, half the 0.5% bar.
+  It also nudges QB MAE up 0.03 (within the 0.1 limit).
+- **The QB Vegas total got weaker with more data.** Unshrunk it now hurts
+  (+0.24% RMSE); only the heavy-shrunk version helps, and barely (QB RMSE
+  7.444 → 7.417, −0.4%, vs ~−0.5% on Nov 20). Week 12 also showed the
+  current calculation already beating ESPN at QB by 0.43. Not a candidate any
+  more, even under a per-group rule; re-check at season end.
+- **Per-position / global Sleeper share + prop weight** remain within noise of
+  the defaults (≤ 0.11%), as in October and November.
+
+**Changed:** nothing in the calculation.
+
+**Needs owner's decision:** still open since Nov 20: may a change that only
+touches one group be judged on that group's own RMSE (the MAE, no-position-
+worse-by-0.1 and majority-of-weeks checks unchanged)? With the current data
+a yes would make exactly one change eligible: a shrunk Questionable discount
+(multiply a Questionable player's ESPN/Sleeper blend by ~0.85–0.9 to start,
+i.e. halfway to the fitted ~0.7, in `DEFAULT_PROJECTION_PARAMS.questionableScale`).
+Its group RMSE gain (−13%) is far past any bar. Without a yes, the overall
+0.5% bar can't be reached by a change this narrow, and this will keep coming
+back as "no change".
+
+**Next to try:** keep tracking the Questionable discount weekly (it's the one
+candidate waiting on the decision above); re-check whether players whose
+`gameStatus` turned Questionable after kickoff differ from those listed
+before; with ~150 games at 20+ by week 14–15, re-check the high-projection
+lean (rejected Nov 24 as noise).
+
 ## 2026-11-24 — No change: week 11 still not final; the 20+ lean and a simpler refit don't hold up
 
 **Standing (through week 10):** week 11 has no results recorded yet (all 307 of
