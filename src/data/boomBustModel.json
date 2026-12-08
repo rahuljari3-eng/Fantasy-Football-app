@@ -1,5 +1,5 @@
 {
-  "fittedAt": "2026-12-01T10:32:01.826Z",
+  "fittedAt": "2026-12-08T20:09:45.779Z",
   "params": {
     "priorGames": 30,
     "lastSeasonWeight": 0.5,
@@ -9,8 +9,8 @@
     "shrink": 0.7
   },
   "backtest": {
-    "games": 2120,
-    "brier": 0.13954294673513062,
-    "baseRateBrier": 0.14211417310714758
+    "games": 2290,
+    "brier": 0.13946567256205467,
+    "baseRateBrier": 0.14195975049193243
   }
 }
