@@ -12,6 +12,80 @@ evidence, what (if anything) changed in the shipped calculation, and ideas
 queued for next time. Experiments that failed are recorded too, so they aren't
 re-run blindly.
 
+## 2026-12-08 — No change: week 13 not final yet; the Questionable discount was mostly hindsight, so it's withdrawn
+
+**Standing (through week 12; week 13's 339 records still have no results as of
+Tuesday morning, so these match the Dec 1 entry):** Custom MAE 5.49 vs ESPN
+5.62 over 2,229 player-games, closer 1,211–922, ahead or tied every week (tie
+in week 4). By position: QB 6.02 vs 6.08, RB 5.52 vs 5.68, WR 5.43 vs 5.59,
+TE 5.14 vs 5.21. Latest finished week (12): 5.42 vs 5.65, closer 127–85.
+`projectionModel.json`: unchanged since Dec 1, not adopted (refit 6.962 vs
+defaults 6.960 walk-forward RMSE, 2,079 games, weeks 2–12); the defaults are
+still in use.
+
+**What I checked:** the queued question of whether players who turned
+Questionable *after* kickoff differ from those listed Questionable *before*
+it. The recorded `status` is his designation at the last look before kickoff;
+`gameStatus` is the first look after kickoff. The fitter and every past
+Questionable experiment used `gameStatus` first.
+
+| Designation (before → after kickoff), played full game | Games | Shipped bias | RMSE | MAE |
+|---|---|---|---|---|
+| Healthy → Healthy | 1,603 | −0.28 | 6.99 | 5.44 |
+| Questionable → Healthy (listed Q before the game) | 54 | +0.79 | 5.44 | 4.59 |
+| Healthy → Questionable (turned Q after kickoff) | 33 | **+4.80** | 7.96 | 6.32 |
+
+The whole "Questionable players run 4–5 pts high" effect comes from the
+Healthy → Questionable group, and those are almost all players **hurt during
+the game**: 12 of the 33 played under 20% of snaps (e.g. week 8 a QB at 2% of
+snaps, 22.2 projected, 0 scored). ESPN tags a player Questionable to return
+mid-game. That can't be known when the projection is made, so the discount was
+leaning on hindsight. Players who were actually listed Questionable going into
+the game were projected about right.
+
+**Experiments (walk-forward, weeks 2–12, 2,079 games; each week fit only on
+earlier weeks; shipped = defaults):**
+
+| Idea | RMSE | MAE | QB / RB / WR / TE MAE | Weeks better |
+|---|---|---|---|---|
+| Shipped (defaults) | 6.960 | 5.438 | 5.951 / 5.442 / 5.393 / 5.074 | — |
+| Questionable discount keyed on after-kickoff status (the old candidate, 10-game prior) | 6.941 (−0.27%) | 5.425 | 5.986 / 5.411 / 5.384 / 5.041 | 7 of 8 (not usable: hindsight) |
+| Questionable discount keyed on before-kickoff status, 10-game prior | 6.961 (+0.01%) | 5.440 | 5.958 / 5.444 / 5.397 / 5.071 | 4 of 8 |
+| Same, 20-game prior | 6.960 (0.00%) | 5.440 | 5.956 / 5.443 / 5.396 / 5.072 | 4 of 8 |
+
+On all data, the honest (before-kickoff) multiplier is 0.96, which is basically
+no discount; the hindsight one is 0.64. **The Questionable discount is
+withdrawn as a candidate.** It no longer needs the single-group decision from
+Nov 20.
+
+**Changed:** nothing in the calculation.
+
+**Needs owner's decision:**
+- **The hourly refit has the same hindsight problem.** `projectionGames` in
+  `src/lib/projectionModel.ts` uses `gameStatus ?? status`, so the refit's
+  `questionableScale` (now 0.8) is learned from in-game injuries. It isn't
+  adopted, so the app isn't affected today. But if it were adopted, every
+  player listed Questionable before kickoff would be cut 20%, when the honest
+  number is about 4%. Recommended fix: use `status ?? gameStatus` there (one
+  line). It changes no projection the app shows, only what the refit learns.
+  I left it alone because the routine's rules say a change has to clear the
+  walk-forward bar, and this fix is about honesty, not accuracy. Say yes and
+  the next run ships it.
+- **Probably-missed injury exits in grading (FYI, not changed).** 12 of those
+  33 games are players who left early (≤ 20% of snaps) without
+  `injuryExit` being set, so the grading counts them as full games. They hurt
+  Custom and ESPN about equally, so the standings barely move. Grading rules
+  are off-limits to this routine; `recordProjections.ts`'s
+  `injuryExitVerdict` is where to look if you want them caught.
+- The Nov 20 question (judge a one-group change on that group's own RMSE) now
+  has no candidate waiting on it. The QB Vegas total was dropped Dec 1, and
+  the Questionable discount is dropped here.
+
+**Next to try:** once week 13 is final, the normal weekly re-check. With
+~150 games at 20+ projected by week 14–15, re-check the high-projection lean
+(rejected Nov 24 as noise). If the `status` fix is approved, re-run the
+hourly refit's walk-forward without the hindsight input.
+
 ## 2026-12-01 — No change: weeks 11–12 final; Questionable discount keeps winning but is still too small for the overall bar
 
 **Standing (through week 12):** Custom MAE 5.49 vs ESPN 5.62 over 2,229
