@@ -402,7 +402,7 @@ export const VEGAS_VALUES: Record<number, VegasSeasonValue> = {
   4879276: { pts: 3.8, weeks: 5 },
   4880236: { pts: 1.5, weeks: 2 },
   4880281: { pts: 10, weeks: 6 },
-  4882093: { pts: 13.3, weeks: 10 },
+  4882093: { pts: 13.1, weeks: 11 },
   4883647: { pts: 6.3, weeks: 11 },
   4887558: { pts: 9.2, weeks: 8 },
   4890973: { pts: 15.5, weeks: 12 },
