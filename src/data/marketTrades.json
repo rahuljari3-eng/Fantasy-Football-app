@@ -1,4 +1,6 @@
 {"trades":[
+{"id":"aaabe783-4f70-352f-ada1-f03dcf2755dd","date":"2026-12-19T23:52:44.058Z","numTeams":10,"side1":[{"name":"Davante Adams","pos":"WR","espnId":16800}],"side2":[{"name":"Ladd McConkey","pos":"WR","espnId":4612826}]},
+{"id":"5850494d-1c7d-333f-b77a-b6e2759291f5","date":"2026-12-19T22:22:39.731Z","numTeams":10,"side1":[{"name":"Michael Pittman Jr.","pos":"WR","espnId":4035687}],"side2":[{"name":"Jameson Williams","pos":"WR","espnId":4426388}]},
 {"id":"f30a1878-cc17-357b-8159-7d4d3a2db5d0","date":"2026-12-19T21:26:25.242Z","numTeams":12,"side1":[{"name":"Luther Burden III","pos":"WR","espnId":4685278}],"side2":[{"name":"Germie Bernard","pos":"WR","espnId":4685261}]},
 {"id":"e4068fb9-d47c-3162-8f30-7e709c6ee4e7","date":"2026-12-19T21:11:35.625Z","numTeams":12,"side1":[{"name":"T.J. Hockenson","pos":"TE","espnId":4036133}],"side2":[{"name":"Brenton Strange","pos":"TE","espnId":4430539}]},
 {"id":"16481a0b-9ba5-3ef7-b2dc-2bbd6cf34439","date":"2026-12-19T21:09:43.313Z","numTeams":12,"side1":[{"name":"DeMario Douglas","pos":"WR","espnId":4427095}],"side2":[{"name":"Zay Flowers","pos":"WR","espnId":4429615}]},
@@ -7,6 +9,7 @@
 {"id":"2c8902a1-1322-37d1-bd45-706f4268ec4f","date":"2026-12-19T16:59:51.432Z","numTeams":10,"side1":[{"name":"Aaron Jones Sr.","pos":"RB","espnId":3042519}],"side2":[{"name":"Tyler Warren","pos":"TE","espnId":4431459}]},
 {"id":"907f6eb8-9050-3810-805d-6e92ef3baeb8","date":"2026-12-19T16:57:13.027Z","numTeams":12,"side1":[{"name":"Dalton Schultz","pos":"TE","espnId":3117256}],"side2":[{"name":"Brock Bowers","pos":"TE","espnId":4432665}]},
 {"id":"9a6469d8-f221-3564-a37c-eb4146e1f675","date":"2026-12-19T16:15:11.292Z","numTeams":14,"side1":[{"name":"Jordan Mason","pos":"RB","espnId":4360569}],"side2":[{"name":"Geno Smith","pos":"QB","espnId":15864}]},
+{"id":"df4b06c6-f6b5-3f31-8c5b-57b067c3c6af","date":"2026-12-19T15:33:47.456Z","numTeams":10,"side1":[{"name":"Cam Skattebo","pos":"RB","espnId":4696981},{"name":"Pat Bryant","pos":"WR","espnId":4600981}],"side2":[{"name":"Josh Jacobs","pos":"RB","espnId":4047365}]},
 {"id":"80ed6dbe-a20d-3559-a8a7-b9b83aed11ee","date":"2026-12-19T15:20:46.913Z","numTeams":10,"side1":[{"name":"Blake Corum","pos":"RB","espnId":4429096}],"side2":[{"name":"DeVonta Smith","pos":"WR","espnId":4241478}]},
 {"id":"e01a2692-3033-3d15-8657-bbc564542e4d","date":"2026-12-19T15:16:22.092Z","numTeams":10,"side1":[{"name":"Breece Hall","pos":"RB","espnId":4427366}],"side2":[{"name":"Blake Corum","pos":"RB","espnId":4429096}]},
 {"id":"79f932b6-8ca7-380b-b000-d7e618721ca4","date":"2026-12-19T15:15:53.326Z","numTeams":10,"side1":[{"name":"Ashton Jeanty","pos":"RB","espnId":4890973}],"side2":[{"name":"Cam Skattebo","pos":"RB","espnId":4696981}]},
