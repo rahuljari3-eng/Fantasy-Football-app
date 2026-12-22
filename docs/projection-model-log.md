@@ -12,6 +12,77 @@ evidence, what (if anything) changed in the shipped calculation, and ideas
 queued for next time. Experiments that failed are recorded too, so they aren't
 re-run blindly.
 
+## 2026-12-22 — No change: weeks 14–15 final and both won, so week 13 was a one-off; 20+ bump and a simpler refit still fall short
+
+**Standing (through week 15; week 16's 360 records have no results yet as of
+Tuesday morning):** Custom MAE 5.47 vs ESPN 5.59 over 2,807 player-games,
+closer 1,499–1,187. By position: QB 6.24 vs 6.31, RB 5.35 vs 5.48, WR 5.47 vs
+5.61, TE 4.97 vs 5.04. **Week 14:** 5.28 vs 5.43, closer 108–83, won all four
+positions (QB 7.58 vs 7.80). **Week 15 (latest finished):** 5.43 vs 5.54,
+closer 100–90, won all four positions (QB 6.80 vs 7.00, RB 4.63 vs 4.72, WR
+5.79 vs 5.90, TE 4.51 vs 4.61). Week 13 (5.41 vs 5.36) is still the only week
+Custom lost, so it looks like a one-off rather than a trend. QB's season edge
+grew back from 0.04 to 0.06.
+`projectionModel.json`: refit Dec 22 on weeks 2–15 (2,657 games), not
+adopted: refit 6.944 vs defaults 6.951 walk-forward RMSE (0.1% ahead, needs
+0.5%); refit MAE 5.430 is worse than the defaults' 5.423. The defaults are
+still in use.
+
+**Where Custom is weak:** projections of 20+ (108 games, up from 69 on
+Nov 24): they run 1.9 pts low on average and Custom ties ESPN there (MAE 8.10
+vs 8.09). RBs at 20+ run lowest (−2.7, 43 games). Everything else beats ESPN.
+
+**Experiments (walk-forward, weeks 2–15, 2,657 games; each week uses only
+what earlier weeks showed; shipped = defaults):**
+
+| Idea | RMSE | MAE | QB / RB / WR / TE MAE | Weeks better |
+|---|---|---|---|---|
+| Shipped (defaults) | 6.951 | 5.423 | 6.200 / 5.269 / 5.443 / 4.910 | — |
+| Bump projections of 20+ by earlier weeks' average miss, unshrunk | 6.954 (+0.04%) | 5.421 | 6.209 / 5.258 / 5.440 / 4.910 | 6 of 14 |
+| Same, 50-game prior | 6.948 (−0.04%) | 5.420 | 6.204 / 5.258 / 5.441 / 4.910 | 7 of 14 |
+| Same, 100-game prior | 6.948 (−0.04%) | 5.421 | 6.202 / 5.260 / 5.441 / 4.910 | 7 of 14 |
+| Same, 200-game prior | 6.949 (−0.03%) | 5.421 | 6.200 / 5.262 / 5.442 / 4.910 | 7 of 14 |
+| Bump growing with projection above 15 (shrunk) | 6.957–6.958 (+0.09–0.10%) | 5.429–5.431 | QB +0.02–0.03 worse | 6–7 of 14 |
+| Simpler refit: only Sleeper share + prop weight, unshrunk | 6.942 (−0.13%) | 5.421 | 6.199 / 5.263 / 5.434 / 4.926 | 8 of 14 |
+| Same, pulled toward defaults (1,000-game prior) | 6.943 (−0.12%) | 5.422 | 6.199 / 5.266 / 5.439 / 4.917 | 10 of 14 |
+| Same, 3,000-game prior | 6.944 (−0.10%) | 5.420 | 6.196 / 5.264 / 5.439 / 4.907 | 10 of 14 |
+| Hourly refit as it is (7 params) | 6.944 (−0.11%) | 5.430 | 6.191 / 5.284 / 5.450 / 4.918 | 7 of 14 |
+| Hourly refit using the *before-kickoff* status | 6.973 (+0.31%) | 5.459 | — | — |
+
+- **The 20+ lean (re-checked with 108 games, ~55% more than Nov 24) is still
+  too small to act on.** The best version moves RMSE 0.04% and helps in only
+  7 of 14 weeks. The low lean has also shrunk as games piled up (−2.6 →
+  −1.9). Rejected again. The "bump grows with the projection" version is
+  worse.
+- **The simpler 2-param refit is the most consistent idea so far.** Pulled
+  toward the defaults, it wins 10 of 14 weeks, and MAE is no worse. But the
+  gain is only 0.10–0.12% RMSE, a fifth of the bar. What it learns is a bit
+  more Sleeper (~0.6) and less prop swing (~0.75), the same lean as Oct/Nov.
+  Not shipped.
+- **The hourly refit's lead is still hindsight.** With the honest status it's
+  0.31% behind the defaults (Dec 15: 0.26% behind). Its full-data
+  Questionable discount is 0.8 with the after-kickoff status and 0.9 with the
+  before-kickoff one.
+
+**Changed:** nothing in the calculation.
+
+**Needs owner's decision:**
+- **The `status ?? gameStatus` fix (from Dec 8 and Dec 15) still has no
+  answer.** I didn't ship it. The hourly refit is 0.11% ahead of the defaults
+  (needs 0.5%), about the same as last week, so there's no immediate risk of
+  it being adopted automatically. If it ever is adopted, it would cut every
+  player listed Questionable before kickoff by 20% based on in-game injuries.
+  The fix is one line in `projectionGames` (`src/lib/projectionModel.ts`). It
+  changes nothing the app shows today. Say yes and the next run ships it.
+- Probably-missed injury exits in grading (Dec 8 FYI) still stand.
+
+**Next to try:** once week 16 is final, the normal weekly re-check. Keep
+tracking the shrunk 2-param refit: if its week-by-week consistency holds
+through the season, consider replacing the 7-param hourly fitter with it. It
+doesn't change the app unless adopted, and it chases less noise. At season's
+end, re-run the per-position Sleeper share and prop weight once more on the
+full season.
+
 ## 2026-12-15 — No change: week 13 was Custom's first losing week (the props ran low); centering the props doesn't fix it
 
 **Standing (through week 13; week 14's 354 records have no results yet as of
