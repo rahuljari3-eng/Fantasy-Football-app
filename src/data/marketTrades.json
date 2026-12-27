@@ -1,4 +1,6 @@
 {"trades":[
+{"id":"bb34db62-3a53-3cb4-aa0a-428c893f6729","date":"2026-12-27T19:53:34.814Z","numTeams":10,"side1":[{"name":"Emanuel Wilson","pos":"RB","espnId":4887558}],"side2":[{"name":"Tony Pollard","pos":"RB","espnId":3916148}]},
+{"id":"ea39c154-e520-3d29-a8c7-bf5042b926b9","date":"2026-12-27T19:51:39.247Z","numTeams":10,"side1":[{"name":"George Kittle","pos":"TE","espnId":3040151}],"side2":[{"name":"Brenton Strange","pos":"TE","espnId":4430539}]},
 {"id":"cb30e419-4e0a-3b05-9f80-09ee666cd8a3","date":"2026-12-27T18:09:39.308Z","numTeams":12,"side1":[{"name":"Bijan Robinson","pos":"RB","espnId":4430807}],"side2":[{"name":"Kenneth Walker III","pos":"RB","espnId":4567048}]},
 {"id":"26c3848e-3e34-3134-af15-bd1ed93a2f0f","date":"2026-12-27T18:00:39.057Z","numTeams":12,"side1":[{"name":"Brian Robinson Jr.","pos":"RB","espnId":4241474}],"side2":[{"name":"Tre Tucker","pos":"WR","espnId":4428718}]},
 {"id":"93724bb9-79ec-33d0-a8f1-ea84a48b7e46","date":"2026-12-27T16:24:38.343Z","numTeams":12,"side1":[{"name":"Colston Loveland","pos":"TE","espnId":4723086}],"side2":[{"name":"Cade Otton","pos":"TE","espnId":4243331}]},
