@@ -69694,7 +69694,8 @@
     "boom": 0.147,
     "bust": 0.176,
     "boomAt": 28.9,
-    "bustAt": 11.7
+    "bustAt": 11.7,
+    "gameStatus": "Healthy"
    },
    "2578570": {
     "espn": 12.1,
@@ -69727,7 +69728,7 @@
     "actual": null,
     "status": "Healthy",
     "pos": "QB",
-    "sleeper": 0.57,
+    "sleeper": 0.56,
     "role": 0,
     "rz": 0.079
    },
@@ -69915,16 +69916,16 @@
    },
    "3046779": {
     "espn": 17.5,
-    "custom": 17.4,
+    "custom": 17.6,
     "actual": null,
     "status": "Healthy",
     "pos": "QB",
-    "sleeper": 18.24,
-    "prop": -0.46,
-    "role": 0.014,
+    "sleeper": 18.3,
+    "prop": -0.33,
+    "role": 0.015,
     "rz": 0.038,
-    "boom": 0.143,
-    "bust": 0.163,
+    "boom": 0.145,
+    "bust": 0.161,
     "boomAt": 25.7,
     "bustAt": 9.7
    },
@@ -70236,7 +70237,8 @@
     "sleeper": 2.38,
     "prop": -0.31,
     "role": 0,
-    "rz": 0.076
+    "rz": 0.076,
+    "gameStatus": "Healthy"
    },
    "3843945": {
     "espn": 2.1,
@@ -70364,7 +70366,8 @@
     "boom": 0.153,
     "bust": 0.132,
     "boomAt": 16.6,
-    "bustAt": 3.8
+    "bustAt": 3.8,
+    "gameStatus": "Healthy"
    },
    "3916566": {
     "espn": 4.2,
@@ -70924,7 +70927,8 @@
     "boom": 0.141,
     "bust": 0.173,
     "boomAt": 29.5,
-    "bustAt": 12.1
+    "bustAt": 12.1,
+    "gameStatus": "Questionable"
    },
    "4241416": {
     "espn": 19.5,
@@ -71054,7 +71058,8 @@
     "boom": 0.093,
     "bust": 0.251,
     "boomAt": 15.6,
-    "bustAt": 3.1
+    "bustAt": 3.1,
+    "gameStatus": "Healthy"
    },
    "4242335": {
     "espn": 17.6,
@@ -71079,7 +71084,8 @@
     "status": "IR",
     "pos": "TE",
     "role": 0,
-    "rz": 0.06
+    "rz": 0.06,
+    "gameStatus": "IR"
    },
    "4242392": {
     "espn": 1.6,
@@ -71087,7 +71093,7 @@
     "actual": null,
     "status": "Healthy",
     "pos": "TE",
-    "sleeper": 1.67,
+    "sleeper": 1.68,
     "role": 0,
     "rz": -0.026
    },
@@ -71266,7 +71272,8 @@
     "boom": 0.194,
     "bust": 0.113,
     "boomAt": 26.3,
-    "bustAt": 10.1
+    "bustAt": 10.1,
+    "gameStatus": "Healthy"
    },
    "4360438": {
     "espn": 0,
@@ -71279,16 +71286,16 @@
    },
    "4360516": {
     "espn": 7.4,
-    "custom": 7.9,
+    "custom": 7.8,
     "actual": null,
     "status": "Healthy",
     "pos": "RB",
-    "sleeper": 9.32,
-    "prop": -0.49,
+    "sleeper": 9.27,
+    "prop": -0.48,
     "role": -0.37,
     "rz": 0.201,
-    "boom": 0.203,
-    "bust": 0.098,
+    "boom": 0.201,
+    "bust": 0.1,
     "boomAt": 12.6,
     "bustAt": 1.1
    },
@@ -71382,7 +71389,8 @@
     "sleeper": 6.73,
     "prop": -1.13,
     "role": -0.347,
-    "rz": 0.033
+    "rz": 0.033,
+    "gameStatus": "Healthy"
    },
    "4361050": {
     "espn": 13.9,
@@ -71390,8 +71398,8 @@
     "actual": null,
     "status": "Healthy",
     "pos": "TE",
-    "sleeper": 14.89,
-    "prop": -0.38,
+    "sleeper": 14.84,
+    "prop": -0.37,
     "role": 0.005,
     "rz": -0.081,
     "boom": 0.168,
@@ -71519,7 +71527,8 @@
     "boom": 0.184,
     "bust": 0.178,
     "boomAt": 23.7,
-    "bustAt": 8.3
+    "bustAt": 8.3,
+    "gameStatus": "Healthy"
    },
    "4361741": {
     "espn": 19.2,
@@ -71593,7 +71602,8 @@
     "sleeper": 3.43,
     "prop": -0.64,
     "role": 0,
-    "rz": 0.311
+    "rz": 0.311,
+    "gameStatus": "Healthy"
    },
    "4362628": {
     "espn": 20.2,
@@ -71728,7 +71738,8 @@
     "pos": "TE",
     "sleeper": 2.85,
     "role": 0,
-    "rz": 0.008
+    "rz": 0.008,
+    "gameStatus": "Questionable"
    },
    "4372414": {
     "espn": 4.4,
@@ -71760,7 +71771,8 @@
     "status": "Healthy",
     "pos": "RB",
     "role": 0,
-    "rz": -0.132
+    "rz": -0.132,
+    "gameStatus": "Healthy"
    },
    "4372716": {
     "espn": 0.1,
@@ -71823,16 +71835,16 @@
    },
    "4374302": {
     "espn": 15.4,
-    "custom": 15.9,
+    "custom": 15.8,
     "actual": null,
     "status": "Questionable",
     "pos": "WR",
-    "sleeper": 18.27,
-    "prop": -0.88,
-    "role": 0.01,
+    "sleeper": 18.29,
+    "prop": -0.97,
+    "role": 0.011,
     "rz": 0.509,
-    "boom": 0.122,
-    "bust": 0.231,
+    "boom": 0.121,
+    "bust": 0.233,
     "boomAt": 27.2,
     "bustAt": 10.6
    },
@@ -71882,7 +71894,8 @@
     "status": "Healthy",
     "pos": "RB",
     "role": 0,
-    "rz": 0
+    "rz": 0,
+    "gameStatus": "Healthy"
    },
    "4383440": {
     "espn": 1.6,
@@ -72007,7 +72020,8 @@
     "boom": 0.196,
     "bust": 0.192,
     "boomAt": 23.4,
-    "bustAt": 8.2
+    "bustAt": 8.2,
+    "gameStatus": "Healthy"
    },
    "4426385": {
     "espn": 0,
@@ -72025,8 +72039,8 @@
     "actual": null,
     "status": "Healthy",
     "pos": "WR",
-    "sleeper": 14.08,
-    "role": -0.064,
+    "sleeper": 14.09,
+    "role": -0.063,
     "rz": 0.177,
     "boom": 0.262,
     "bust": 0.133,
@@ -72086,7 +72100,7 @@
     "actual": null,
     "status": "Healthy",
     "pos": "WR",
-    "sleeper": 0.78,
+    "sleeper": 0.77,
     "role": 0,
     "rz": -0.08
    },
@@ -72244,7 +72258,7 @@
     "actual": null,
     "status": "Healthy",
     "pos": "TE",
-    "sleeper": 1.83,
+    "sleeper": 1.82,
     "role": 0,
     "rz": -0.075
    },
@@ -72315,7 +72329,8 @@
     "pos": "RB",
     "sleeper": 1.99,
     "role": 0,
-    "rz": 0.326
+    "rz": 0.326,
+    "gameStatus": "Healthy"
    },
    "4429684": {
     "espn": 7.8,
@@ -72335,17 +72350,17 @@
    },
    "4429795": {
     "espn": 26.5,
-    "custom": 26.7,
+    "custom": 26.8,
     "actual": null,
     "status": "Healthy",
     "pos": "RB",
-    "sleeper": 27.28,
-    "prop": -0.17,
-    "role": 0.018,
+    "sleeper": 27.37,
+    "prop": -0.09,
+    "role": 0.017,
     "rz": 1.012,
-    "boom": 0.213,
-    "bust": 0.193,
-    "boomAt": 37.5,
+    "boom": 0.215,
+    "bust": 0.191,
+    "boomAt": 37.3,
     "bustAt": 17.3
    },
    "4429939": {
@@ -72385,8 +72400,8 @@
     "actual": null,
     "status": "Healthy",
     "pos": "TE",
-    "sleeper": 10.79,
-    "role": -0.024,
+    "sleeper": 10.8,
+    "role": -0.023,
     "rz": 0.162,
     "boom": 0.153,
     "bust": 0.158,
@@ -72417,7 +72432,8 @@
     "boom": 0.117,
     "bust": 0.175,
     "boomAt": 14.5,
-    "bustAt": 2.3
+    "bustAt": 2.3,
+    "gameStatus": "Healthy"
    },
    "4430656": {
     "espn": 3.3,
@@ -72776,7 +72792,8 @@
     "boom": 0.271,
     "bust": 0.109,
     "boomAt": 22.2,
-    "bustAt": 7.4
+    "bustAt": 7.4,
+    "gameStatus": "Healthy"
    },
    "4432665": {
     "espn": 17.4,
@@ -72846,7 +72863,8 @@
     "sleeper": 3.99,
     "prop": -0.41,
     "role": 0,
-    "rz": 0.117
+    "rz": 0.117,
+    "gameStatus": "Questionable"
    },
    "4433959": {
     "espn": 2.2,
@@ -72862,17 +72880,17 @@
    },
    "4433970": {
     "espn": 14.7,
-    "custom": 14.2,
+    "custom": 14,
     "actual": null,
     "status": "Healthy",
     "pos": "QB",
-    "sleeper": 16.83,
-    "prop": -1.62,
-    "role": -0.257,
+    "sleeper": 16.74,
+    "prop": -1.65,
+    "role": -0.256,
     "rz": -0.052,
-    "boom": 0.124,
-    "bust": 0.185,
-    "boomAt": 21.8,
+    "boom": 0.119,
+    "bust": 0.191,
+    "boomAt": 22,
     "bustAt": 7.2
    },
    "4565185": {
@@ -73133,7 +73151,7 @@
     "actual": null,
     "status": "Healthy",
     "pos": "TE",
-    "sleeper": 0.68,
+    "sleeper": 0.67,
     "role": 0,
     "rz": 0.007
    },
@@ -73150,16 +73168,16 @@
    },
    "4595348": {
     "espn": 15,
-    "custom": 14.7,
+    "custom": 14.8,
     "actual": null,
     "status": "Healthy",
     "pos": "WR",
-    "sleeper": 16.4,
+    "sleeper": 16.36,
     "prop": -0.95,
     "role": -0.056,
     "rz": -0.145,
-    "boom": 0.171,
-    "bust": 0.201,
+    "boom": 0.173,
+    "bust": 0.199,
     "boomAt": 23.5,
     "bustAt": 8.3
    },
@@ -73354,16 +73372,16 @@
    },
    "4682648": {
     "espn": 8.1,
-    "custom": 7.6,
+    "custom": 7.5,
     "actual": null,
     "status": "Healthy",
     "pos": "WR",
-    "sleeper": 8.83,
-    "prop": -0.92,
-    "role": -0.124,
+    "sleeper": 8.81,
+    "prop": -1.02,
+    "role": -0.123,
     "rz": -0.121,
-    "boom": 0.176,
-    "bust": 0.145,
+    "boom": 0.174,
+    "bust": 0.164,
     "boomAt": 13.9,
     "bustAt": 1.9
    },
@@ -73562,7 +73580,8 @@
     "status": "Questionable",
     "pos": "WR",
     "role": 0,
-    "rz": 0
+    "rz": 0,
+    "gameStatus": "Out"
    },
    "4685472": {
     "espn": 14.5,
@@ -73655,7 +73674,8 @@
     "sleeper": 3.08,
     "prop": -0.6,
     "role": 0,
-    "rz": 0.071
+    "rz": 0.071,
+    "gameStatus": "Healthy"
    },
    "4686422": {
     "espn": 9.1,
@@ -73787,7 +73807,7 @@
     "actual": null,
     "status": "Healthy",
     "pos": "WR",
-    "sleeper": 1.19,
+    "sleeper": 1.18,
     "role": 0,
     "rz": -0.04
    },
@@ -73853,16 +73873,16 @@
    },
    "4696981": {
     "espn": 10,
-    "custom": 10.2,
+    "custom": 10.1,
     "actual": null,
     "status": "Healthy",
     "pos": "RB",
-    "sleeper": 10.88,
-    "prop": -0.17,
+    "sleeper": 10.83,
+    "prop": -0.26,
     "role": 0.059,
     "rz": -0.241,
-    "boom": 0.188,
-    "bust": 0.223,
+    "boom": 0.186,
+    "bust": 0.225,
     "boomAt": 18.7,
     "bustAt": 5.1
    },
@@ -74303,7 +74323,8 @@
     "sleeper": 5.62,
     "prop": -0.85,
     "role": 0.126,
-    "rz": 0.02
+    "rz": 0.02,
+    "gameStatus": "Questionable"
    },
    "4880236": {
     "espn": 2.5,
@@ -74345,7 +74366,8 @@
     "boom": 0.221,
     "bust": 0.085,
     "boomAt": 21.7,
-    "bustAt": 7.1
+    "bustAt": 7.1,
+    "gameStatus": "Healthy"
    },
    "4883647": {
     "espn": 12,
@@ -74413,7 +74435,8 @@
     "status": "Out",
     "pos": "RB",
     "role": 0,
-    "rz": -0.04
+    "rz": -0.04,
+    "gameStatus": "Out"
    },
    "4912218": {
     "espn": 4.9,
@@ -74445,7 +74468,8 @@
     "pos": "TE",
     "sleeper": 1.43,
     "role": 0,
-    "rz": -0.067
+    "rz": -0.067,
+    "gameStatus": "Healthy"
    },
    "5081397": {
     "espn": 8.7,
@@ -74524,7 +74548,8 @@
     "boom": 0.146,
     "bust": 0.179,
     "boomAt": 14.5,
-    "bustAt": 2.3
+    "bustAt": 2.3,
+    "gameStatus": "Healthy"
    },
    "5085189": {
     "espn": 3.6,
@@ -74577,7 +74602,7 @@
     "actual": null,
     "status": "Healthy",
     "pos": "WR",
-    "sleeper": 4.34,
+    "sleeper": 4.35,
     "role": -0.041,
     "rz": 0.3,
     "boom": 0.163,
