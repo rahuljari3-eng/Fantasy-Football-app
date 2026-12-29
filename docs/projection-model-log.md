@@ -12,6 +12,70 @@ evidence, what (if anything) changed in the shipped calculation, and ideas
 queued for next time. Experiments that failed are recorded too, so they aren't
 re-run blindly.
 
+## 2026-12-29 — No change: week 16 not final yet; role and red-zone inputs hurt, a tighter prop cap is too small
+
+**Standing (through week 15; week 16's 379 records have no results yet as of
+Tuesday morning, so these numbers match the Dec 22 entry):** Custom MAE 5.47
+vs ESPN 5.59 over 2,807 player-games, closer 1,499–1,187. By position: QB 6.24
+vs 6.31, RB 5.35 vs 5.48, WR 5.47 vs 5.61, TE 4.97 vs 5.04. **Week 15 (latest
+finished):** 5.43 vs 5.54, closer 100–90, won all four positions (QB 6.80 vs
+7.00, RB 4.63 vs 4.72, WR 5.79 vs 5.90, TE 4.51 vs 4.61). Week 13 is still
+the only losing week.
+`projectionModel.json`: unchanged since the Dec 22 refit (weeks 2–15, 2,657
+games), not adopted: refit 6.944 vs defaults 6.951 walk-forward RMSE (0.1%
+ahead, needs 0.5%), refit MAE 5.430 vs 5.423. The defaults are still in use.
+
+**What I checked:** with no new games, re-running last week's ideas would
+give the same answers, so I tested three single knobs the log had never
+tested on their own. Two are inputs already in the formula but switched off:
+the role signal (opportunity vs projected) and red-zone looks. The third is
+the prop cap: the props can move a projection by at most 30% of it today.
+
+**Experiments (walk-forward, weeks 2–15, 2,657 games; each week uses only
+what earlier weeks showed; one knob fit, the value pulled toward today's by
+an N-game prior; shipped = defaults):**
+
+| Idea | RMSE | MAE | QB / RB / WR / TE MAE | Weeks better |
+|---|---|---|---|---|
+| Shipped (defaults) | 6.951 | 5.423 | 6.200 / 5.269 / 5.443 / 4.910 | — |
+| Role weight, unshrunk | 6.953 (+0.02%) | 5.424 | 6.208 / 5.271 / 5.442 / 4.908 | 0 of 14 |
+| Role weight, 500 / 2,000-game prior | 6.952 (+0.01–0.02%) | 5.424 | within 0.006 | 0 of 14 |
+| Red-zone weight, unshrunk | 6.955 (+0.05%) | 5.425 | 6.212 / 5.264 / 5.447 / 4.905 | 0 of 14 |
+| Red-zone weight, 500 / 2,000-game prior | 6.951 (0.00%) | 5.423 | within 0.004 | 1–2 of 14 |
+| Prop cap, unshrunk (picks 10%) | 6.942 (−0.14%) | 5.428 | 6.198 / 5.279 / 5.447 / 4.915 | 10 of 14 |
+| Prop cap, 500-game prior (~13%) | 6.946 (−0.08%) | 5.424 | 6.198 / 5.271 / 5.443 / 4.912 | 9 of 14 |
+| Prop cap, 2,000-game prior (~19%) | 6.950 (−0.02%) | 5.424 | within 0.001 | 7 of 14 |
+
+- **The role and red-zone inputs should stay off.** Even with hindsight
+  (fit on all the data at once), any non-zero weight makes RMSE worse (role
+  0.1 → +0.06%, red-zone 0.25 → +0.02%). Walk-forward, the fit picks 0 from
+  week 3 on, and the only weeks it moves (week 2, almost no data) it hurts.
+  Rejected. The projections already seem to price in role.
+- **A tighter prop cap helps consistently but only a little.** Capping the
+  prop swing at 10% instead of 30% wins 10 of 14 weeks, but RMSE moves 0.14%
+  (bar 0.5%) and MAE gets slightly worse (5.428 vs 5.423). Same story as the
+  lower prop weight and the 2-param refit: the props help less than the full
+  swing assumes, but not by enough to show past the noise. Not shipped.
+
+**Changed:** nothing in the calculation.
+
+**Needs owner's decision:**
+- **The `status ?? gameStatus` fix (open since Dec 8) still has no answer.**
+  The hourly refit has the same 0.1% lead as last week (needs 0.5%), so it
+  won't be adopted automatically soon. If it ever is, every player listed
+  Questionable before kickoff would be cut 20% because of in-game injuries.
+  The fix is one line in `projectionGames` (`src/lib/projectionModel.ts`). It
+  changes nothing the app shows today. Say yes and the next run ships it.
+- Probably-missed injury exits in grading (Dec 8 FYI) still stand.
+
+**Next to try:** once weeks 16 (and 17) are final, the normal weekly
+re-check. Then, with the season's full data: one combined "props are worth
+less" test (prop weight, prop cap, Sleeper share, shrunk, as one fit instead
+of three separate ones), a re-check of the per-position Sleeper share and
+prop weight, and a decision on whether the shrunk 2-param refit should
+replace the 7-param hourly fitter for next season. Role and red-zone weights
+are done; don't re-run them without a new way of measuring role.
+
 ## 2026-12-22 — No change: weeks 14–15 final and both won, so week 13 was a one-off; 20+ bump and a simpler refit still fall short
 
 **Standing (through week 15; week 16's 360 records have no results yet as of
