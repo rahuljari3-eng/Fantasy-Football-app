@@ -1,5 +1,5 @@
 {
-  "fittedAt": "2026-12-22T11:13:22.712Z",
+  "fittedAt": "2026-12-29T16:26:32.899Z",
   "params": {
     "sleeperShare": 0.65,
     "propWeight": 0.5,
@@ -7,8 +7,8 @@
     "scale": {
       "QB": 1,
       "RB": 1,
-      "WR": 1.025,
-      "TE": 0.975
+      "WR": 1,
+      "TE": 0.95
     },
     "questionableScale": 0.8,
     "roleWeight": 0,
@@ -16,7 +16,7 @@
   },
   "adopted": false,
   "backtest": {
-    "games": 2657,
+    "games": 2862,
     "weeks": [
       2,
       3,
@@ -31,13 +31,14 @@
       12,
       13,
       14,
-      15
+      15,
+      16
     ],
-    "fittedRmse": 6.943697168843183,
-    "defaultRmse": 6.951229099896452,
-    "espnRmse": 7.001041645171499,
-    "fittedMae": 5.430447873541595,
-    "defaultMae": 5.423259315016948,
-    "espnMae": 5.539442980805434
+    "fittedRmse": 6.913082726849151,
+    "defaultRmse": 6.923026426258401,
+    "espnRmse": 6.982899897988296,
+    "fittedMae": 5.411460517120899,
+    "defaultMae": 5.406429070580029,
+    "espnMae": 5.526380153738662
   }
 }
