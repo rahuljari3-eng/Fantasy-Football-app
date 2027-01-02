@@ -1,5 +1,5 @@
 {
-  "fittedAt": "2026-12-29T16:26:32.899Z",
+  "fittedAt": "2027-01-02T05:32:53.252Z",
   "params": {
     "sleeperShare": 0.65,
     "propWeight": 0.5,
@@ -7,10 +7,10 @@
     "scale": {
       "QB": 1,
       "RB": 1,
-      "WR": 1,
+      "WR": 1.025,
       "TE": 0.95
     },
-    "questionableScale": 0.8,
+    "questionableScale": 0.9,
     "roleWeight": 0,
     "rzWeight": 0
   },
@@ -34,10 +34,10 @@
       15,
       16
     ],
-    "fittedRmse": 6.913082726849151,
+    "fittedRmse": 6.934198059283208,
     "defaultRmse": 6.923026426258401,
     "espnRmse": 6.982899897988296,
-    "fittedMae": 5.411460517120899,
+    "fittedMae": 5.43235499650594,
     "defaultMae": 5.406429070580029,
     "espnMae": 5.526380153738662
   }

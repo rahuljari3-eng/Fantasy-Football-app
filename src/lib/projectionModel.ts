@@ -165,7 +165,10 @@ export function projectionGames(history: ProjectionHistory): ProjectionGame[] {
         espn: r.espn,
         sleeper: r.sleeper ?? null,
         prop: r.prop ?? null,
-        status: r.gameStatus ?? r.status ?? null,
+        // The designation before kickoff -- what a projection actually knows.
+        // gameStatus (first look after kickoff) would teach the fitter from
+        // in-game injuries.
+        status: r.status ?? r.gameStatus ?? null,
         role: r.role ?? 0,
         rz: r.rz ?? 0,
         actual: r.actual,
