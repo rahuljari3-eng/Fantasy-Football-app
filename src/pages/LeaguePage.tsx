@@ -7,18 +7,20 @@ import { BoomBustBadge } from "../components/BoomBustBadge";
 import { WeeklyChart } from "../components/WeeklyChart";
 import { StandingsPanel } from "../components/StandingsPanel";
 import { PlayoffRacePanel } from "../components/PlayoffRacePanel";
+import { PlayoffBracketPanel } from "../components/PlayoffBracketPanel";
 import { WeeklyRecapPanel } from "../components/WeeklyRecapPanel";
 import { statusDot } from "../lib/format";
 import { useWeeklyRecap } from "../hooks/useWeeklyRecap";
 import type { FantasyApp } from "../hooks/useFantasyApp";
 import type { RosterPlayer } from "../types";
 
-type LeagueSubTab = "teams" | "standings" | "playoffs" | "recap";
+type LeagueSubTab = "teams" | "standings" | "playoffs" | "bracket" | "recap";
 
 const SUB_TABS: { id: LeagueSubTab; label: string }[] = [
   { id: "teams", label: "Teams" },
   { id: "standings", label: "Standings" },
   { id: "playoffs", label: "Playoff race" },
+  { id: "bracket", label: "Bracket" },
   { id: "recap", label: "Recap" },
 ];
 
@@ -100,7 +102,8 @@ export function LeaguePage({ app }: { app: FantasyApp }) {
   if (!selectedLeagueTeam && subTab !== "teams") {
     const outlookByTeam = new Map((playoffOutlook ?? []).map((o) => [o.teamId, o]));
     const teamsById = new Map(allTeams.map((t) => [t.id, t]));
-    const subTitle = subTab === "standings" ? "— standings" : subTab === "playoffs" ? "— playoff race" : "— weekly recap";
+    const subTitle =
+      subTab === "standings" ? "— standings" : subTab === "playoffs" ? "— playoff race" : subTab === "bracket" ? "— playoff bracket" : "— weekly recap";
     return (
       <div key={subTab} className="space-y-4 animate-fade-slide-up">
         <h2 className="display-font text-xl">{LEAGUE_CONFIG.leagueName} {subTitle}</h2>
@@ -122,7 +125,15 @@ export function LeaguePage({ app }: { app: FantasyApp }) {
             />
           </>
         )}
-        {leagueSchedule && subTab !== "recap" && (
+        {leagueSchedule && subTab === "bracket" && (
+          <PlayoffBracketPanel
+            games={leagueSchedule.playoffGames ?? []}
+            standings={leagueSchedule.standings}
+            myTeamId={selectedTeamId}
+            currentWeek={leagueSchedule.currentWeek}
+          />
+        )}
+        {leagueSchedule && (subTab === "standings" || subTab === "playoffs") && (
           <>
             <p className="text-sm text-[#98989D] max-w-2xl">
               Week {Math.min(leagueSchedule.currentWeek, leagueSchedule.regularSeasonWeeks)} of {leagueSchedule.regularSeasonWeeks} regular-season weeks · top{" "}
