@@ -91,7 +91,12 @@ export interface LeagueScheduleSnapshot {
    * settings.tradeSettings.deadlineDate), or null if the league has none. */
   tradeDeadline: number | null;
   standings: StandingRow[];
+  /** Regular-season games only -- what standings and playoff odds run on. */
   schedule: ScheduledMatchup[];
+  /** Playoff-round games (bracket and consolation) between two teams; a bye
+   * has no opponent and is left out. Kept apart from `schedule` so the
+   * playoff-odds simulation never treats them as regular-season games. */
+  playoffSchedule: ScheduledMatchup[];
 }
 
 function memberLabel(members: EspnMember[], primaryOwner?: string): string {
@@ -142,16 +147,17 @@ export async function fetchLeagueScheduleSnapshot(): Promise<LeagueScheduleSnaps
   standings.sort((a, b) => b.wins + b.ties * 0.5 - (a.wins + a.ties * 0.5) || b.pointsFor - a.pointsFor);
 
   const regularSeasonWeeks = data.settings?.scheduleSettings?.matchupPeriodCount ?? 14;
-  const schedule: ScheduledMatchup[] = (data.schedule || [])
-    .filter((m) => (m.matchupPeriodId ?? 0) <= regularSeasonWeeks && m.home?.teamId != null && m.away?.teamId != null)
-    .map((m) => ({
-      week: m.matchupPeriodId ?? 0,
-      homeId: m.home!.teamId!,
-      awayId: m.away!.teamId!,
-      homePoints: Math.round((m.home?.totalPoints ?? 0) * 10) / 10,
-      awayPoints: Math.round((m.away?.totalPoints ?? 0) * 10) / 10,
-      decided: m.winner != null && m.winner !== "UNDECIDED",
-    }));
+  const headToHead = (data.schedule || []).filter((m) => m.home?.teamId != null && m.away?.teamId != null);
+  const toMatchup = (m: (typeof headToHead)[number]): ScheduledMatchup => ({
+    week: m.matchupPeriodId ?? 0,
+    homeId: m.home!.teamId!,
+    awayId: m.away!.teamId!,
+    homePoints: Math.round((m.home?.totalPoints ?? 0) * 10) / 10,
+    awayPoints: Math.round((m.away?.totalPoints ?? 0) * 10) / 10,
+    decided: m.winner != null && m.winner !== "UNDECIDED",
+  });
+  const schedule = headToHead.filter((m) => (m.matchupPeriodId ?? 0) <= regularSeasonWeeks).map(toMatchup);
+  const playoffSchedule = headToHead.filter((m) => (m.matchupPeriodId ?? 0) > regularSeasonWeeks).map(toMatchup);
 
   return {
     fetchedAt: Date.now(),
@@ -162,5 +168,6 @@ export async function fetchLeagueScheduleSnapshot(): Promise<LeagueScheduleSnaps
     tradeDeadline: data.settings?.tradeSettings?.deadlineDate || null,
     standings,
     schedule,
+    playoffSchedule,
   };
 }

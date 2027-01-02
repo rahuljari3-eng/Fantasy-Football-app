@@ -719,7 +719,8 @@ export function useFantasyApp() {
   const headToHeadMatchup = useMemo(() => {
     if (!leagueSchedule) return null;
     const week = leagueSchedule.currentWeek;
-    const m = leagueSchedule.schedule.find(
+    // In the playoffs the game lives in playoffSchedule; a bye week finds none.
+    const m = [...leagueSchedule.schedule, ...(leagueSchedule.playoffSchedule ?? [])].find(
       (s) => s.week === week && (s.homeId === selectedTeamId || s.awayId === selectedTeamId)
     );
     if (!m) return null;
